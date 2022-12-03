@@ -1,0 +1,9 @@
+This code was very fun, so I am documenting it.
+
+It has two main components (and several helper functions): ConvertToTxt and CheckPlagiarism.
+
+To look at all files, we need to say "For each SubFolder in MasterFolder, for each File in SubFolder, if it has the right format, convert to .txt". Therefore, two For Each loops on file system objects.
+Converting .docx and .pdf to .txt is surprisingly simple, because it turns out that you can just save .docx and .pdf files as .txt without modifying them in any way.
+Converting .xlsm is way harder. We need to enable a library Microsoft evidently doesn't like, because it has its own special security option you need to enable before you can play with it (in Trust Center). That library lets you use VBA code to access the VBproject object, which means you can read and modify existing code, which sounds like a recipe for cool and exciting viruses. Anyway, we use that to copy code open in all other files as string, and put that string in a .txt file.
+
+To actually check for plagiarism, we loop on all .txt files in a folder's subfolder. The reason we had to convert everything to .txt and not .docx, when VBA has more tools on Word files, is because it is much, much faster to handle. First, we replace variable names with a placeholder, because cheating students often think of submitting the same code with variable names changed. To do that, we look at variable declarations, as it would be very tricky to figure out what is a variable otherwise. Once we have an array of lines of code (by spliting the .txt using carriage return as a separator), we loop on lines; for each line, if it was already found, written by a different person, is not whitelisted, and is not an empty line, we print in the Immediate window the names of the two students and their common line of code. If it was not found, we just add it to the list of found lines, which is a dictionary; key is line, value is student name.
